@@ -84,7 +84,7 @@ jobs:
           cargo install cross
           echo "$HOME/.cargo/bin" >> $GITHUB_PATH
       - name: Test
-        run: "${{ matrix.cargo_cmd }} test --locked --all-features --verbose --target ${{ matrix.target }}"
+        run: "${{ matrix.cargo_cmd }} test --locked --profile ${{ env.BUILD_PROFILE }} --all-features --verbose --target ${{ matrix.target }}"
       - name: Build
         run: "${{ matrix.cargo_cmd }} build --locked --profile ${{ env.BUILD_PROFILE }} --verbose --target ${{ matrix.target }}"
       - name: Upload Artifacts
@@ -127,11 +127,11 @@ jobs:
           target: x86_64-apple-darwin, aarch64-apple-darwin
           cache-key: "macos-latest-${{ hashFiles('**/Cargo.lock') }}"
       - name: Test
-        run: "cargo test --locked --all-features --verbose --target x86_64-apple-darwin"
+        run: "cargo test --locked --profile ${{ env.BUILD_PROFILE }} --all-features --verbose --target x86_64-apple-darwin"
       - name: Build (x64)
-        run: "cargo build --locked --verbose --target x86_64-apple-darwin"
+        run: "cargo build --locked --profile ${{ env.BUILD_PROFILE }} --verbose --target x86_64-apple-darwin"
       - name: Build (arm64)
-        run: "cargo build --locked --verbose --target aarch64-apple-darwin"
+        run: "cargo build --locked --profile ${{ env.BUILD_PROFILE }} --verbose --target aarch64-apple-darwin"
       - name: Combine
         run: |
           mkdir -p target/combined
